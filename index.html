@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="OpsSignal AI is a mock AI operations intelligence console for triage, root cause analysis, and automation recommendations." />
+  <title>OpsSignal AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="menu-btn" aria-label="Open navigation">=</button>
+      <div class="brand">
+        <span class="brand-mark">OS</span>
+        <div>
+          <h1>OpsSignal AI</h1>
+          <p>Operations intelligence console</p>
+        </div>
+      </div>
+      <div class="status-strip" aria-label="System status">
+        <span class="live-dot"></span>
+        <strong>Mock AI active</strong>
+        <span>Updated 09:42</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="metric-grid" id="metric-grid" aria-label="Operations metrics"></section>
+
+      <section class="main-grid">
+        <aside class="left-stack">
+          <article class="panel queue-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Open Signals</p>
+                <h2>Event Queue</h2>
+              </div>
+              <select id="severity-filter" aria-label="Filter events by severity">
+                <option value="All">All Severity</option>
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+              </select>
+            </div>
+            <div class="queue-table" id="event-table"></div>
+          </article>
+
+          <article class="panel chart-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Signal Pattern</p>
+                <h2>Issue Mix</h2>
+              </div>
+            </div>
+            <div class="bar-chart" id="issue-chart"></div>
+          </article>
+        </aside>
+
+        <section class="center-stack">
+          <article class="panel ai-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Mock AI Triage</p>
+                <h2 id="selected-title">Select an event</h2>
+              </div>
+              <span class="risk-pill" id="risk-pill">Risk</span>
+            </div>
+            <div class="ai-summary" id="ai-summary"></div>
+            <div class="ai-grid">
+              <div>
+                <p class="eyebrow">Likely Cause</p>
+                <strong id="root-cause">-</strong>
+              </div>
+              <div>
+                <p class="eyebrow">Recommended Action</p>
+                <strong id="recommendation">-</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel timeline-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Response Plan</p>
+                <h2>Incident Timeline</h2>
+              </div>
+              <button class="secondary-btn" id="simulate-btn">Simulate Next Signal</button>
+            </div>
+            <div class="timeline" id="timeline"></div>
+          </article>
+        </section>
+
+        <aside class="right-stack">
+          <article class="panel automation-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Automation</p>
+                <h2>Suggested Playbooks</h2>
+              </div>
+            </div>
+            <div id="playbook-list" class="playbook-list"></div>
+          </article>
+
+          <article class="panel health-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">System Health</p>
+                <h2>Domain Status</h2>
+              </div>
+            </div>
+            <div class="domain-list" id="domain-list"></div>
+          </article>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js"></script>
+  <script src="js/opsEngine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
