@@ -40,6 +40,38 @@ const OpsEngine = (() => {
     };
   }
 
+  function incidentBrief(event) {
+    const triage = summarize(event);
+    return [
+      `Incident Brief: ${event.id}`,
+      `Signal: ${event.title}`,
+      `Risk: ${triage.risk} (${triage.score}%)`,
+      `Owner: ${event.owner}`,
+      `Likely cause: ${triage.likelyCause}`,
+      `Recommended action: ${triage.recommendation}`,
+      `Business summary: ${triage.summary}`
+    ].join("\n");
+  }
+
+  function mockApiResponse(event) {
+    const triage = summarize(event);
+    return {
+      endpoint: `/api/mock/signals/${event.id}/triage`,
+      status: 200,
+      body: {
+        id: event.id,
+        domain: event.domain,
+        severity: event.severity,
+        riskScore: triage.score,
+        owner: event.owner,
+        likelyCause: triage.likelyCause,
+        recommendedAction: triage.recommendation,
+        automationReady: event.domain === "Automation" || event.domain === "Service Support",
+        generatedBy: "local mock AI rules engine"
+      }
+    };
+  }
+
   function metrics(events) {
     const open = events.length;
     const critical = events.filter(event => event.severity === "Critical").length;
@@ -82,6 +114,8 @@ const OpsEngine = (() => {
   return {
     scoreEvent,
     summarize,
+    incidentBrief,
+    mockApiResponse,
     metrics,
     issueMix,
     playbooks

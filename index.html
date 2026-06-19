@@ -31,6 +31,11 @@
     <main class="workspace">
       <section class="metric-grid" id="metric-grid" aria-label="Operations metrics"></section>
 
+      <section class="demo-note" aria-label="Demo note">
+        <strong>Portfolio demo:</strong>
+        This console uses a local mock AI rules engine, so you can generate incident briefs without a paid API key or live operational data.
+      </section>
+
       <section class="main-grid">
         <aside class="left-stack">
           <article class="panel queue-panel">
@@ -69,6 +74,10 @@
               </div>
               <span class="risk-pill" id="risk-pill">Risk</span>
             </div>
+            <div class="ai-actions">
+              <button class="primary-btn" id="generate-brief">Generate AI Brief</button>
+              <button class="secondary-btn" id="copy-brief">Copy Brief</button>
+            </div>
             <div class="ai-summary" id="ai-summary"></div>
             <div class="ai-grid">
               <div>
@@ -103,6 +112,16 @@
               </div>
             </div>
             <div id="playbook-list" class="playbook-list"></div>
+          </article>
+
+          <article class="panel api-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Mock API</p>
+                <h2>Response Preview</h2>
+              </div>
+            </div>
+            <pre id="api-response" class="api-response"></pre>
           </article>
 
           <article class="panel health-panel">

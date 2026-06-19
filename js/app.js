@@ -1,10 +1,26 @@
-let events = [...OPS_SIGNAL_SEED.events];
-let selectedId = events[0].id;
+const STORAGE_KEY = "opssignal-demo-state";
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved?.events?.length) {
+      return saved;
+    }
+  } catch (error) {
+    return null;
+  }
+  return null;
+}
+
+const savedState = loadState();
+let events = savedState?.events || [...OPS_SIGNAL_SEED.events];
+let selectedId = savedState?.selectedId || events[0].id;
 
 const metricGrid = document.getElementById("metric-grid");
 const eventTable = document.getElementById("event-table");
 const issueChart = document.getElementById("issue-chart");
 const aiSummary = document.getElementById("ai-summary");
+const apiResponse = document.getElementById("api-response");
 const selectedTitle = document.getElementById("selected-title");
 const riskPill = document.getElementById("risk-pill");
 const rootCause = document.getElementById("root-cause");
@@ -14,11 +30,24 @@ const playbookList = document.getElementById("playbook-list");
 const domainList = document.getElementById("domain-list");
 const toast = document.getElementById("toast");
 const severityFilter = document.getElementById("severity-filter");
+severityFilter.value = savedState?.severity || "All";
 
 function showToast(message) {
   toast.textContent = message;
   toast.classList.add("show");
   setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      events,
+      selectedId,
+      severity: severityFilter.value
+    }));
+  } catch (error) {
+    return;
+  }
 }
 
 function selectedEvent() {
@@ -66,6 +95,7 @@ function renderEvents() {
     button.addEventListener("click", () => {
       selectedId = button.dataset.id;
       render();
+      saveState();
     });
   });
 }
@@ -91,6 +121,7 @@ function renderAI() {
   aiSummary.textContent = triage.summary;
   rootCause.textContent = triage.likelyCause;
   recommendation.textContent = triage.recommendation;
+  apiResponse.textContent = JSON.stringify(OpsEngine.mockApiResponse(event), null, 2);
   timeline.innerHTML = triage.timeline.map(([time, detail]) => `
     <div class="timeline-item">
       <strong>${time}</strong>
@@ -135,7 +166,29 @@ function simulateSignal() {
   events = [newEvent, ...events];
   selectedId = newEvent.id;
   render();
+  saveState();
   showToast("Mock signal added to the queue");
+}
+
+async function copyBrief() {
+  const brief = OpsEngine.incidentBrief(selectedEvent());
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(brief);
+    showToast("Incident brief copied");
+    return;
+  }
+  const textarea = document.createElement("textarea");
+  textarea.value = brief;
+  document.body.appendChild(textarea);
+  textarea.select();
+  document.execCommand("copy");
+  textarea.remove();
+  showToast("Incident brief copied");
+}
+
+function generateBrief() {
+  aiSummary.textContent = OpsEngine.incidentBrief(selectedEvent());
+  showToast("Mock AI brief generated");
 }
 
 function render() {
@@ -146,7 +199,13 @@ function render() {
   renderDomains();
 }
 
-severityFilter.addEventListener("change", render);
+severityFilter.addEventListener("change", () => {
+  render();
+  saveState();
+});
 document.getElementById("simulate-btn").addEventListener("click", simulateSignal);
+document.getElementById("generate-brief").addEventListener("click", generateBrief);
+document.getElementById("copy-brief").addEventListener("click", copyBrief);
 
 render();
+saveState();

@@ -119,6 +119,23 @@ button {
   padding: 12px;
 }
 
+.demo-note {
+  margin: 0 0 10px;
+  border: 1px solid #b9e8f2;
+  border-left: 5px solid var(--blue);
+  border-radius: var(--radius);
+  background: #f2fcff;
+  color: #385168;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  box-shadow: var(--shadow);
+}
+
+.demo-note strong {
+  color: var(--ink);
+}
+
 .metric-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -215,6 +232,7 @@ button {
 }
 
 select,
+.primary-btn,
 .secondary-btn {
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -223,6 +241,12 @@ select,
   padding: 7px 9px;
   font-size: 0.78rem;
   font-weight: 800;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  border-color: transparent;
+  color: #ffffff;
 }
 
 .secondary-btn {
@@ -317,6 +341,13 @@ select,
 .ai-panel {
   min-height: 280px;
   background: linear-gradient(135deg, #ffffff 0%, #f5fbff 100%);
+}
+
+.ai-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0;
 }
 
 .risk-pill {
@@ -429,6 +460,21 @@ select,
   display: grid;
   gap: 8px;
   margin-top: 10px;
+}
+
+.api-response {
+  overflow: auto;
+  max-height: 260px;
+  margin: 10px 0 0;
+  border: 1px solid #2f3b4d;
+  border-radius: var(--radius);
+  background: #172033;
+  color: #d8f7ff;
+  padding: 10px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
 }
 
 .playbook-card,
