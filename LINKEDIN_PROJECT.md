@@ -17,3 +17,8 @@ The project uses a local mock AI/rules engine, so it works as a portfolio demo w
 ## Skills
 
 JavaScript, HTML, CSS, Mock AI Logic, Operations Support, Root Cause Analysis, Automation Workflows, Incident Triage, Dashboard Design, Technical Documentation, GitHub Pages
+
+## Links
+
+- GitHub: https://github.com/briannab1997/BB-OpsSignal
+- Live Demo: https://briannab1997.github.io/BB-OpsSignal/

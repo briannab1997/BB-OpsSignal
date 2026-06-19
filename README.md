@@ -40,6 +40,11 @@ The AI behavior is mocked on purpose, so the project can run on GitHub Pages wit
 - Node-based tests
 - GitHub Pages-ready static structure
 
+## Links
+
+- GitHub: https://github.com/briannab1997/BB-OpsSignal
+- Live Demo: https://briannab1997.github.io/BB-OpsSignal/
+
 ## Run Locally
 
 ```bash
